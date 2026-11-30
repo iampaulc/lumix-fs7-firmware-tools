@@ -1,0 +1,2 @@
+# address	size	name
+0x77900000	8	entry
