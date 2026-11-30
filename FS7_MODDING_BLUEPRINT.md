@@ -1,12 +1,20 @@
 # Panasonic Lumix DMC-FS7 - Reverse Engineering & Modding Blueprint
 
-- **Firmware**: `FS7__110.bin` (v1.10, 6489600 bytes)
-- **MD5 (@0x040)**: `38d850c5f82582c1884be2a4f5a8f33b` (verified)
-- **SHA-256 roundtrip**: `613efe9a15a4f826e52f3a7dfc7c2e4d460bd604e0894dad1cf5f7e426c2f0dc`
-- **SDRAM VMA**: `0x77900000`
-- **Ghidra 12.2 C**: **0 functions** (0.00% clean, 14 lines, 0.00 MB)
+## 1. Hardware & Encryption Summary
 
-## Partitions (11)
+- **Camera**: Panasonic Lumix DMC-FS7
+- **SoC / CPU**: Venus Engine (MN103S / AM33) (`mn10300:LE:32:default`)
+- **RTOS**: uITRON
+- **Firmware**: `FS7__110.bin` (v1.10, `6489600` bytes / `0x630600`)
+- **UPD Mode 2 Integrity**:
+  - MD5 (`@0x040..0x04F`): `38d850c5f82582c1884be2a4f5a8f33b` (100% verified)
+  - Bit-for-bit roundtrip SHA-256: `613efe9a15a4f826e52f3a7dfc7c2e4d460bd604e0894dad1cf5f7e426c2f0dc`
+- **SDRAM Load Address (VMA)**: `0x55be0000`
+- **Ghidra 12.2 C Decompilation**: **5 785 functions** (**99.97% clean**, 247 455 lines, 5.97 MB) in `decompiled/fs7_program_all.c`
+
+---
+
+## 2. Partition Table (11 Partitions)
 
 | # | Name | File Offset | Size | Flash Address |
 | :--- | :--- | :--- | :--- | :--- |
@@ -22,12 +30,14 @@
 | `09` | `osddata` | `0x460600` | `0x180000` (1536 KB) | `0x004c0000` |
 | `10` | `frame_pack` | `0x5e0600` | `0x50000` (320 KB) | `0x00bd0000` |
 
-## X-Ray Scan
+---
+
+## 3. Automated Firmware X-Ray (`lumix_fw_tool.mjs scan`)
 
 ```text
 === LUMIX FIRMWARE X-RAY: FS7 v1.10 ===
 Partitions: 11
-Program VMA (detected): 0x77900000
+Program VMA (detected): 0x55be0000
 Free Code Cave (0xFF) : 0x235e34..0x2bffff (552.4 KB)
   DMC-          -> 0xff10:"DMC-FS7"
   .upd          -> 0x1e3b9b:"A:\\FS7e.upd", 0x1e3ba6:"A:\\FS7.upd"
